@@ -1,39 +1,66 @@
 import React from 'react';
-import { StyleSheet, SafeAreaView, FlatList } from 'react-native';
+import { StyleSheet, SafeAreaView, FlatList, View, Text, StatusBar, Platform } from 'react-native';
 import CardHabilidade from '@/components/atividade_component';
-
 
 export default function HomeScreen() {
 const data = [
-			{id: "1",
-				titulo: "Habilidades Físicas",
-				descricao: "As habilidades físicas são definidas como atividades que são possíveis de serem feitas graças aos atributos físicos do indivíduo."},
-			{id: "2",
-				titulo: "Habilidades Intelectuais",
-				descricao: "As habilidades intelectuais são definidas como atividades que são possíveis de serem feitas graças aos atributos mentais do indivíduo."},
-			{id: "3",
-				titulo: "Habilidades Sociais",
-				descricao: "As habilidades sociais são definidas por serem feitas graças aos atributos de carisma do indivíduo."},
-			{id: "4",
-				titulo: "Habilidades de Autocontrole",
-				descricao: "As habilidades de autocontrole são definidas pela capacidade do indivíduo de gerenciar suas próprias emoções e reações sob pressão."},
-			{id: "5",
-				titulo: "Habilidades Técnicas",
-				descricao: "As habilidades técnicas referem-se ao conhecimento específico e especializado necessário para executar tarefas ou usar ferramentas em uma profissão."},
-			{id: "6",
-				titulo: "Habilidades Adaptativas",
-				descricao: "As habilidades adaptativas são definidas pela facilidade do indivíduo em se ajustar a novas situações, ambientes e desafios inesperados."},
-		];
-	return (
+{ 
+    id: "1", 
+    titulo: "Habilidades Físicas", 
+    iconName: "fitness", 
+    descricao: "Atributos corporais, força e coordenação motora fina para execução de tarefas." 
+},
+{ 
+    id: "2", 
+    titulo: "Habilidades Intelectuais", 
+    iconName: "bulb", 
+    descricao: "Capacidade cognitiva, raciocínio lógico e resolução de problemas complexos." 
+},
+{ 
+    id: "3", 
+    titulo: "Habilidades Sociais", 
+    iconName: "people", 
+    descricao: "Interação, empatia, carisma e comunicação interpessoal eficiente." 
+},
+{ 
+    id: "4", 
+    titulo: "Habilidades de Autocontrole", 
+    iconName: "shield-checkmark", 
+    descricao: "Gestão emocional, resiliência e manutenção do foco sob pressão." 
+},
+{ 
+    id: "5", 
+    titulo: "Habilidades Técnicas", 
+    iconName: "code-slash", 
+    descricao: "Conhecimento especializado e domínio de ferramentas específicas da profissão." 
+},
+{ 
+    id: "6", 
+    titulo: "Habilidades Adaptativas", 
+    iconName: "sync", 
+    descricao: "Ajuste rápido a novos ambientes, tecnologias e desafios inesperados." 
+},
+];
+
+return (
     <SafeAreaView style={styles.container}>
+	<StatusBar barStyle="light-content" />
+	
+	<View style={styles.header}>
+        <Text style={styles.title}>Minhas</Text>
+        <Text style={styles.titleBold}>Competencias</Text>
+	</View>
+
 	<FlatList
         data={data}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
 		<CardHabilidade 
             titulo={item.titulo} 
             descricao={item.descricao} 
+            iconName={item.iconName}
 		/>
         )}
 	/>
@@ -44,9 +71,29 @@ const data = [
 const styles = StyleSheet.create({
 container: {
     flex: 1,
-    backgroundColor: '#EDE7F6', // Um roxo bem claro para sua identidade
+    backgroundColor: '#0F0F1A',
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
 },
-list: {
-    padding: 20,
+header: {
+    flexDirection: 'row',
+    paddingHorizontal: '6%',
+    marginTop: 20,
+    marginBottom: 10,
+    alignItems: 'baseline',
+},
+title: {
+    fontSize: 40,
+    fontWeight: '300',
+    color: '#950fef',
+    marginRight: 6,
+},
+titleBold: {
+    fontSize: 28,
+    fontWeight: '900',
+    color: '#5c3bb0a8',
+},
+listContent: {
+    paddingHorizontal: '6%',
+    paddingBottom: 30,
 },
 });
